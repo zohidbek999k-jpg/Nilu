@@ -1,6 +1,6 @@
 <!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
-<title>Nilu yordamchi</title>
-<meta name="claude:search" content="O'zbekcha gapiradigan multfilm qiz yordamchi. Unga savol yozasiz yoki aytasiz, u javob beradi va musiqaga raqs tushadi. Ovozli virtual yordamchi o'yinchog'i.">
+<title>Alya yordamchi</title>
+<meta name="claude:search" content="O'zbekcha gapiradigan 3D anime qiz yordamchi. Unga savol yozasiz yoki aytasiz, u javob beradi va musiqaga raqs tushadi. Ovozli virtual yordamchi o'yinchog'i.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* sahna: tepada qiz, pastda suhbat paneli */
@@ -14,63 +14,20 @@ button{font:inherit;border:1px solid var(--line);background:var(--panel);color:v
 button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#062a21}
 button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .stage{flex:1;min-height:200px;position:relative;border-radius:24px;background:radial-gradient(circle at 50% 35%,var(--bg2),var(--bg) 75%);overflow:hidden}
-.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .bubble{background:var(--fg);color:var(--bg);border-radius:18px;padding:10px 14px;max-height:24vh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .row{display:flex;gap:8px}
 summary{color:var(--dim);cursor:pointer;margin-bottom:6px}
 input{flex:1;min-width:0;font:inherit;font-size:16px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
 .send{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
 small{color:var(--dim);text-align:center;min-height:1.4em}
-#body,#head,#armL,#armR,#legL,#legR{transform-box:view-box}
-#body{transform-origin:150px 420px}#head{transform-origin:150px 165px}
-#armL{transform-origin:112px 205px}#armR{transform-origin:188px 205px}
-#legL{transform-origin:130px 300px}#legR{transform-origin:170px 300px}
-.dance #body{animation:bob .5s ease-in-out infinite alternate}
-.dance #head{animation:tilt 1s ease-in-out infinite alternate}
-.dance #armL{animation:al 1s ease-in-out infinite alternate}
-.dance #armR{animation:ar 1s ease-in-out infinite alternate}
-.dance #legL{animation:leg 1s ease-in-out infinite alternate}
-.dance #legR{animation:leg 1s ease-in-out infinite alternate-reverse}
-@keyframes bob{from{transform:translate(-8px,0)}to{transform:translate(8px,9px)}}
-@keyframes tilt{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-@keyframes al{from{transform:rotate(20deg)}to{transform:rotate(135deg)}}
-@keyframes ar{from{transform:rotate(-135deg)}to{transform:rotate(-20deg)}}
-@keyframes leg{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-.talk #mouth{animation:talk .22s linear infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1.5)}}
-.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
-@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@media (prefers-reduced-motion:reduce){.stage *{animation:none!important}}
 </style>
 <div class="app">
-<header><h1>Nilu</h1><button id="dance" aria-pressed="false">Raqs va musiqa</button></header>
+<header><h1>Alya</h1><button id="dance" aria-pressed="false">Raqs va musiqa</button></header>
 <div class="stage" id="stage">
-<svg viewBox="0 0 300 450" role="img" aria-label="Nilu ismli multfilm qiz">
-<ellipse cx="150" cy="428" rx="85" ry="10" fill="#0b0e1f" opacity=".6"/>
-<g id="body">
- <g id="legL"><rect x="117" y="295" width="28" height="115" rx="12" fill="#3f5fb5"/><path d="M110 400h36v22h-46q-2-18 10-22z" fill="#fff"/></g>
- <g id="legR"><rect x="155" y="295" width="28" height="115" rx="12" fill="#3f5fb5"/><path d="M154 400h36q12 4 10 22h-46z" fill="#fff"/></g>
- <path d="M112 195q38-18 76 0l12 112q-50 16-100 0z" fill="#ffb547"/>
- <path d="M127 262h46l8 30h-62z" fill="#f09a2a"/>
- <path d="M140 196l-3 40M160 196l3 40" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
- <g id="armL"><path d="M115 198q-22 6-30 85l22 5q14-48 24-64z" fill="#ffb547"/><circle cx="95" cy="292" r="11" fill="#f6c9a5"/></g>
- <g id="armR"><path d="M185 198q22 6 30 85l-22 5q-14-48-24-64z" fill="#ffb547"/><circle cx="205" cy="292" r="11" fill="#f6c9a5"/></g>
- <g id="head">
-  <circle cx="86" cy="62" r="28" fill="#3b2140"/><circle cx="214" cy="62" r="28" fill="#3b2140"/>
-  <circle cx="104" cy="76" r="8" fill="#62e3c1"/><circle cx="196" cy="76" r="8" fill="#62e3c1"/>
-  <rect x="138" y="165" width="24" height="28" fill="#f6c9a5"/>
-  <circle cx="150" cy="115" r="66" fill="#3b2140"/>
-  <ellipse cx="150" cy="126" rx="54" ry="52" fill="#ffd9b8"/>
-  <path d="M94 120q-4-68 56-70q60 2 56 70q-24-8-36-40q-22 34-76 40z" fill="#3b2140"/>
-  <g class="eye"><ellipse cx="128" cy="130" rx="9" ry="12" fill="#2b1a3a"/><circle cx="131" cy="125" r="3.5" fill="#fff"/></g>
-  <g class="eye"><ellipse cx="172" cy="130" rx="9" ry="12" fill="#2b1a3a"/><circle cx="175" cy="125" r="3.5" fill="#fff"/></g>
-  <ellipse cx="112" cy="148" rx="9" ry="5" fill="#ff8f8f" opacity=".55"/><ellipse cx="188" cy="148" rx="9" ry="5" fill="#ff8f8f" opacity=".55"/>
-  <ellipse id="mouth" cx="150" cy="155" rx="9" ry="5" fill="#a63d52"/>
- </g>
-</g>
-</svg>
+<canvas id="cv" role="img" aria-label="Alya ismli 3D anime qiz"></canvas>
 </div>
-<div class="bubble" id="bubble" aria-live="polite">Salom! Men Niluman. Menga savol yozing yoki mikrofonni bosib gapiring.</div>
+<div class="bubble" id="bubble" aria-live="polite">Salom! Men Alyaman. Menga savol yozing yoki mikrofonni bosib gapiring.</div>
 <div class="row"><button type="button" id="mic" hidden aria-pressed="false">Gapirish</button><input id="q" placeholder="Savol yozing..." autocomplete="off" aria-label="Savol"><button type="button" class="send" id="send">Yubor</button></div>
 <small id="note"></small>
 <details><summary>Claude'ga ulash</summary><div class="row"><input id="key" type="password" placeholder="Anthropic API kaliti" autocomplete="off" aria-label="API kaliti"><button type="button" id="save">Saqlash</button></div><small>Kalit faqat shu telefondagi brauzerda saqlanadi. Bo'sh saqlasangiz o'chadi.</small></details>
@@ -107,7 +64,7 @@ if('speechSynthesis'in window)speechSynthesis.getVoices();
 let key='';try{key=localStorage.getItem('nilu_key')||''}catch(e){}
 $('save').onclick=()=>{key=$('key').value.trim();$('key').value='';try{key?localStorage.setItem('nilu_key',key):localStorage.removeItem('nilu_key')}catch(e){}note.textContent=key?"Kalit saqlandi. Endi savol bering.":"Kalit o'chirildi."};
 
-const RULES="Sen Nilu ismli quvnoq multfilm yordamchisisan. O'zbek tilida (lotin), sodda va do'stona, 1-3 gapda javob ber. Markdown va emoji ishlatma. Romantik munosabat o'ynama. Bilmasang ochiq ayt.";
+const RULES="Sen Alya ismli quvnoq anime yordamchisisan. O'zbek tilida (lotin), sodda va do'stona, 1-3 gapda javob ber. Markdown va emoji ishlatma. Romantik munosabat o'ynama. Bilmasang ochiq ayt.";
 
 async function claudeApi(q){
   const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
@@ -156,7 +113,7 @@ function offline(q){
     const r=o==='+'?x+y:o==='-'?x-y:o==='*'||o==='x'?x*y:x/y;return "Javob: "+(+r.toFixed(6))}
   if(/salom|assalom/.test(t))return "Salom! Yaxshimisiz?";
   if(/qalay|qandaysan|yaxshimisan|ishlar/.test(t))return "Yaxshiman, rahmat! O'zingiz qalaysiz?";
-  if(/isming|kimsan/.test(t))return "Mening ismim Nilu.";
+  if(/isming|kimsan/.test(t))return "Mening ismim Alya.";
   if(/soat|vaqt/.test(t))return "Hozir soat "+now.getHours()+":"+String(now.getMinutes()).padStart(2,'0')+".";
   if(/sana|bugun/.test(t))return "Bugun "+now.getDate()+'.'+(now.getMonth()+1)+'.'+now.getFullYear()+".";
   if(/hazil|latifa|kuldir/.test(t))return pick(["Dasturchi nega ko'zoynak taqadi? Chunki kodni yaxshi ko'rmaydi.","Kompyuter nega shamollab qoldi? Oynalari ochiq qolgan ekan."]);
@@ -177,6 +134,112 @@ if(SR){
     try{r.start();mic.setAttribute('aria-pressed',true);note.textContent=''}catch(e){}
   };
 }
+</script>
+<script>
+// 3D anime qiz: kutubxonasiz WebGL
+(()=>{
+const cv=document.getElementById('cv'),gl=cv.getContext('webgl',{alpha:true,antialias:true});
+if(!gl){document.getElementById('note').textContent="Bu qurilmada 3D ishlamadi.";return}
+const VS=`attribute vec3 p,n;uniform mat4 vp,m;uniform mat3 nm;uniform float o;varying vec3 vn;
+void main(){vn=normalize(nm*n);vec4 w=m*vec4(p,1.);w.xyz+=vn*o;gl_Position=vp*w;}`;
+const FS=`precision mediump float;varying vec3 vn;uniform vec3 c;uniform float flat_;
+void main(){float d=dot(normalize(vn),normalize(vec3(.3,.4,.85)));float l=flat_>.5?1.:(d>.4?1.05:d>0.?.93:.78);gl_FragColor=vec4(min(c*l,1.),1.);}`;
+const pr=gl.createProgram();
+for(const[t,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(pr,s)}
+gl.linkProgram(pr);gl.useProgram(pr);
+const A=n=>gl.getAttribLocation(pr,n),U=n=>gl.getUniformLocation(pr,n),ap=A('p'),an=A('n'),uvp=U('vp'),um=U('m'),unm=U('nm'),uc=U('c'),uo=U('o'),uf=U('flat_');
+gl.enableVertexAttribArray(ap);gl.enableVertexAttribArray(an);
+// to'r: u,v bo'yicha sirt
+function mesh(f,nu,nv){const d=[],idx=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++)d.push(...f(i/nu,j/nv));
+  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+nu+1;idx.push(a,b,a+1,a+1,b,b+1)}
+  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+  return{vb,ib,n:idx.length}}
+const PI=Math.PI;
+const ball=(t0,t1,p0,p1)=>mesh((u,v)=>{const t=(t0+(t1-t0)*v)*PI,p=(p0+(p1-p0)*u)*PI,x=Math.sin(t)*Math.sin(p),y=Math.cos(t),z=Math.sin(t)*Math.cos(p);return[x,y,z,x,y,z]},32,20);
+// yuqori radius a, pastki b; y 0 dan -1 gacha
+const tube=(a,b)=>mesh((u,v)=>{const p=u*2*PI,r=a+(b-a)*v,s=Math.sin(p),c=Math.cos(p),l=Math.hypot(1,a-b);return[r*s,-v,r*c,s/l,(b-a)/l,c/l]},28,1);
+const S=ball(0,1,0,2),CAP=ball(0,.34,0,2),BACK=ball(.3,.8,.6,1.4);
+const TOP=tube(.25,.43),LEG=tube(.155,.11),UP=tube(.115,.1),LOW=tube(.1,.11),NECK=tube(.11,.12),LOCK=mesh((u,v)=>{const p=u*2*PI,r=.13*Math.sin((v*.82+.18)*PI)+.002,x=Math.sin(p),z=Math.cos(p);return[r*x,-v,r*z,x,(v-.45)*-.6,z]},20,10),TAIL1=tube(.13,.2),TAIL2=tube(.2,.005);
+const I=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1];
+const Sc=(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const RX=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]};
+const RY=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]};
+const RZ=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]};
+const chain=(...m)=>m.reduce(mul);
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
+const SKIN=hex('#ffdcc4'),HAIR=hex('#4b3a78'),HOOD=hex('#62d9bd'),HOOD2=hex('#3fb59a'),PANT=hex('#343a66'),WHITE=hex('#ffffff'),EYE=hex('#1f9d6b'),DARK=hex('#1d1430'),PINK=hex('#ff9d9d'),LIP=hex('#b8475c'),GOLD=hex('#ffb547'),LINE=hex('#1a1330');
+function draw(g,m,col,opt={}){
+  gl.bindBuffer(gl.ARRAY_BUFFER,g.vb);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(an,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,g.ib);
+  const[a,b,c,,d,e,f,,h,i,j]=m,A0=e*j-f*i,B0=f*h-d*j,C0=d*i-e*h,det=a*A0+b*B0+c*C0||1;
+  gl.uniformMatrix4fv(um,false,m);
+  gl.uniformMatrix3fv(unm,false,[A0,B0,C0,c*i-b*j,a*j-c*h,b*h-a*i,b*f-c*e,c*d-a*f,a*e-b*d].map(v=>v/det));
+  if(!opt.noline){gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);gl.uniform3fv(uc,LINE);gl.uniform1f(uf,1);gl.uniform1f(uo,.016);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_SHORT,0)}
+  gl.disable(gl.CULL_FACE);gl.uniform3fv(uc,col);gl.uniform1f(uf,opt.flat?1:0);gl.uniform1f(uo,0);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_SHORT,0);
+}
+let yaw=0,px=null,d=0;
+cv.onpointerdown=e=>{px=e.clientX;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(px!==null){yaw+=(e.clientX-px)*.01;px=e.clientX}};
+cv.onpointerup=cv.onpointercancel=()=>px=null;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(ms){
+  requestAnimationFrame(frame);
+  const t=ms/1000,st=document.getElementById('stage').classList,k=Math.min(devicePixelRatio||1,2),W=cv.clientWidth*k|0,H=cv.clientHeight*k|0;
+  if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+  d+=((st.contains('dance')&&!calm?1:0)-d)*.08;
+  const asp=W/H,f=1/Math.tan(PI/12),fit=Math.min(1,asp/.62),n=1,fa=40;
+  const proj=[f/asp*fit,0,0,0,0,f*fit,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0];
+  gl.uniformMatrix4fv(uvp,false,mul(proj,T(0,-1.6,-7.3)));
+  const b=t*PI*2,s1=Math.sin(b/2),s2=Math.sin(b),br=Math.sin(t*2)*.012;
+  const root=chain(RY(yaw+Math.sin(t*.6)*.12+d*s1*.35),T(d*s1*.16,0,0));
+  // oyoqlar
+  for(const x of[-1,1]){const leg=chain(root,T(x*.17,1.2,0),RZ(x*.03+d*s1*.09),RX(d*Math.max(0,x*s2)*-.25));
+    draw(LEG,mul(leg,Sc(1,1.08,1)),PANT);draw(S,chain(leg,T(0,-1.1,.07),Sc(.16,.11,.25)),WHITE)}
+  const up=chain(root,T(0,1.2+br+d*Math.abs(s2)*.07,0),RZ(d*s1*.1),T(0,-1.2,0));
+  draw(S,chain(up,T(0,1.2,0),Sc(.3,.2,.25)),PANT);
+  draw(TOP,chain(up,T(0,2.0,0),Sc(1,.82,.8)),HOOD);
+  draw(S,chain(up,T(0,1.98,0),Sc(.29,.14,.22)),HOOD);
+  draw(S,chain(up,T(0,1.4,.31),Sc(.21,.11,.04)),HOOD2,{noline:true});
+  for(const x of[-.07,.07])draw(S,chain(up,T(x,1.78,.25),RX(-.14),Sc(.014,.17,.014)),WHITE,{noline:true});
+  // qo'llar
+  for(const x of[-1,1]){const wave=Math.sin(b/2+(x>0?PI:0));
+    const sh=chain(up,T(x*.27,1.95,0),RZ(x*(.2+d*(1.15+wave*.75))));
+    draw(S,chain(sh,Sc(.12,.12,.12)),HOOD,{noline:true});draw(UP,chain(sh,Sc(1,.45,1)),HOOD);
+    const el=chain(sh,T(0,-.45,0),RZ(x*(.08+d*(.7+wave*.6))),RX(-.15));
+    draw(S,chain(el,Sc(.1,.1,.1)),HOOD,{noline:true});draw(LOW,chain(el,Sc(1,.4,1)),HOOD);draw(S,chain(el,T(0,-.48,0),Sc(.085,.1,.075)),SKIN)}
+  // bosh
+  draw(NECK,chain(up,T(0,2.2,0),Sc(1,.2,1)),SKIN);
+  const h=chain(up,T(0,2.1,0),RZ(d*Math.sin(b/2+1)*.14+Math.sin(t*.9)*.03),T(0,.5,0));
+  const P=(g,x,y,z,sx,sy,sz,c,o,r)=>draw(g,r?chain(h,T(x,y,z),r,Sc(sx,sy,sz)):chain(h,T(x,y,z),Sc(sx,sy,sz)),c,o);
+  const no={noline:true},fl={noline:true,flat:true};
+  P(S,0,0,0,.52,.52,.49,SKIN);
+  P(CAP,0,.03,-.015,.575,.575,.555,HAIR);P(BACK,0,.03,-.03,.575,.575,.555,HAIR);
+  const blink=(t%4)>3.85?.12:1;
+  for(const x of[-1,1]){
+    P(S,x*.2,-.04,.425,.115,.14*blink,.06,WHITE,fl);
+    P(S,x*.192,-.05,.462,.085,.12*blink,.035,EYE,fl);
+    P(S,x*.19,-.06,.49,.045,.07*blink,.012,DARK,fl);
+    if(blink===1){P(S,x*.165,0,.503,.025,.03,.008,WHITE,fl);P(S,x*.215,-.1,.5,.012,.012,.006,WHITE,fl)}
+    P(S,x*.205,-.04+.14*blink,.47,.11,.016,.03,HAIR,fl,RZ(x*.1));
+    P(S,x*.31,-.19,.388,.07,.035,.02,PINK,fl,RY(x*.6));
+  }
+  const talk=st.contains('talk')?Math.abs(Math.sin(t*14)):0;
+  P(S,0,-.27,.415,.055,.016+talk*.045+d*.012,.02,LIP,fl);
+  // peshona sochi va yon tutamlar
+  [[-.36,.4,.34,-.45,.36],[-.21,.45,.41,-.3,.36],[-.05,.48,.44,.1,.33],[.11,.47,.43,.35,.34],[.27,.43,.39,.4,.36],[.4,.36,.31,.3,.35]].forEach(([x,y,z,a,l])=>P(LOCK,x,y,z,1,l,.6,HAIR,0,chain(RZ(a),RX(-.2))));
+  for(const x of[-1,1])P(LOCK,x*.48,.18,.14,.85,.75,.7,HAIR,0,RZ(x*.08));
+  // yon dum va lenta
+  const sw=Math.sin(t*2)*.05+d*s2*.2;
+  const tl=chain(h,T(.45,.28,-.15),RZ(.75+sw));
+  draw(TAIL1,chain(tl,Sc(1,.45,.9)),HAIR);const tl2=chain(tl,T(0,-.45,0),RZ(-.55+sw));
+  draw(S,chain(tl2,Sc(.2,.2,.18)),HAIR,no);draw(TAIL2,chain(tl2,Sc(1,.85,.9)),HAIR);
+  for(const x of[-1,1])P(S,.5+x*.06,.3+x*.08,-.08,.11,.065,.06,GOLD,0,RZ(x*.7));
+}
+requestAnimationFrame(frame);
+})();
 </script>
 
 </body></html>

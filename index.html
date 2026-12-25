@@ -1,0 +1,163 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Nilu yordamchi</title>
+<meta name="claude:search" content="O'zbekcha gapiradigan multfilm qiz yordamchi. Unga savol yozasiz yoki aytasiz, u javob beradi va musiqaga raqs tushadi. Ovozli virtual yordamchi o'yinchog'i.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* sahna: tepada qiz, pastda suhbat paneli */
+:root{color-scheme:dark;--bg:#151a33;--bg2:#2b2f63;--panel:#20264a;--line:#3b4277;--fg:#f3f4ff;--dim:#a9aed6;--accent:#ffb547;--on:#2a1a00;--mint:#62e3c1}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
+.app{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:22px;margin:0;letter-spacing:.02em}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#062a21}
+button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.stage{flex:1;min-height:200px;position:relative;border-radius:24px;background:radial-gradient(circle at 50% 35%,var(--bg2),var(--bg) 75%);overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.bubble{background:var(--fg);color:var(--bg);border-radius:18px;padding:10px 14px;max-height:24vh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;font-size:16px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.send{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+small{color:var(--dim);text-align:center;min-height:1.4em}
+#body,#head,#armL,#armR,#legL,#legR{transform-box:view-box}
+#body{transform-origin:150px 420px}#head{transform-origin:150px 165px}
+#armL{transform-origin:112px 205px}#armR{transform-origin:188px 205px}
+#legL{transform-origin:130px 300px}#legR{transform-origin:170px 300px}
+.dance #body{animation:bob .5s ease-in-out infinite alternate}
+.dance #head{animation:tilt 1s ease-in-out infinite alternate}
+.dance #armL{animation:al 1s ease-in-out infinite alternate}
+.dance #armR{animation:ar 1s ease-in-out infinite alternate}
+.dance #legL{animation:leg 1s ease-in-out infinite alternate}
+.dance #legR{animation:leg 1s ease-in-out infinite alternate-reverse}
+@keyframes bob{from{transform:translate(-8px,0)}to{transform:translate(8px,9px)}}
+@keyframes tilt{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes al{from{transform:rotate(20deg)}to{transform:rotate(135deg)}}
+@keyframes ar{from{transform:rotate(-135deg)}to{transform:rotate(-20deg)}}
+@keyframes leg{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.talk #mouth{animation:talk .22s linear infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1.5)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.stage *{animation:none!important}}
+</style>
+<div class="app">
+<header><h1>Nilu</h1><button id="dance" aria-pressed="false">Raqs va musiqa</button></header>
+<div class="stage" id="stage">
+<svg viewBox="0 0 300 450" role="img" aria-label="Nilu ismli multfilm qiz">
+<ellipse cx="150" cy="428" rx="85" ry="10" fill="#0b0e1f" opacity=".6"/>
+<g id="body">
+ <g id="legL"><rect x="117" y="295" width="28" height="115" rx="12" fill="#3f5fb5"/><path d="M110 400h36v22h-46q-2-18 10-22z" fill="#fff"/></g>
+ <g id="legR"><rect x="155" y="295" width="28" height="115" rx="12" fill="#3f5fb5"/><path d="M154 400h36q12 4 10 22h-46z" fill="#fff"/></g>
+ <path d="M112 195q38-18 76 0l12 112q-50 16-100 0z" fill="#ffb547"/>
+ <path d="M127 262h46l8 30h-62z" fill="#f09a2a"/>
+ <path d="M140 196l-3 40M160 196l3 40" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+ <g id="armL"><path d="M115 198q-22 6-30 85l22 5q14-48 24-64z" fill="#ffb547"/><circle cx="95" cy="292" r="11" fill="#f6c9a5"/></g>
+ <g id="armR"><path d="M185 198q22 6 30 85l-22 5q-14-48-24-64z" fill="#ffb547"/><circle cx="205" cy="292" r="11" fill="#f6c9a5"/></g>
+ <g id="head">
+  <circle cx="86" cy="62" r="28" fill="#3b2140"/><circle cx="214" cy="62" r="28" fill="#3b2140"/>
+  <circle cx="104" cy="76" r="8" fill="#62e3c1"/><circle cx="196" cy="76" r="8" fill="#62e3c1"/>
+  <rect x="138" y="165" width="24" height="28" fill="#f6c9a5"/>
+  <circle cx="150" cy="115" r="66" fill="#3b2140"/>
+  <ellipse cx="150" cy="126" rx="54" ry="52" fill="#ffd9b8"/>
+  <path d="M94 120q-4-68 56-70q60 2 56 70q-24-8-36-40q-22 34-76 40z" fill="#3b2140"/>
+  <g class="eye"><ellipse cx="128" cy="130" rx="9" ry="12" fill="#2b1a3a"/><circle cx="131" cy="125" r="3.5" fill="#fff"/></g>
+  <g class="eye"><ellipse cx="172" cy="130" rx="9" ry="12" fill="#2b1a3a"/><circle cx="175" cy="125" r="3.5" fill="#fff"/></g>
+  <ellipse cx="112" cy="148" rx="9" ry="5" fill="#ff8f8f" opacity=".55"/><ellipse cx="188" cy="148" rx="9" ry="5" fill="#ff8f8f" opacity=".55"/>
+  <ellipse id="mouth" cx="150" cy="155" rx="9" ry="5" fill="#a63d52"/>
+ </g>
+</g>
+</svg>
+</div>
+<div class="bubble" id="bubble" aria-live="polite">Salom! Men Niluman. Menga savol yozing yoki mikrofonni bosib gapiring.</div>
+<div class="row"><button type="button" id="mic" hidden aria-pressed="false">Gapirish</button><input id="q" placeholder="Savol yozing..." autocomplete="off" aria-label="Savol"><button type="button" class="send" id="send">Yubor</button></div>
+<small id="note"></small>
+</div>
+<script>
+const $=id=>document.getElementById(id), stage=$('stage'), bubble=$('bubble'), note=$('note');
+let sample=null, ready=false, busy=false, history=[];
+const loading=(window.claude?claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s;ready=true}).catch(()=>{ready=true});
+
+// musiqa: brauzerda yaratiladigan oddiy ritm
+let ac=null,timer=null,step=0;
+function tone(f,dur,type,vol){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(f<200&&type==='sine')o.frequency.exponentialRampToValueAtTime(40,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)}
+function setDance(on){
+  stage.classList.toggle('dance',on);$('dance').setAttribute('aria-pressed',on);
+  clearInterval(timer);if(!on)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const notes=[523,659,784,659,587,698,880,698];
+  timer=setInterval(()=>{if(step%2===0)tone(130,.18,'sine',.25);tone(notes[step%8],.2,'triangle',.05);step++},250)}catch(e){}
+}
+$('dance').onclick=()=>setDance(!stage.classList.contains('dance'));
+
+// ovoz: o'zbekcha bo'lmasa turkcha ovoz
+function speak(text){
+  if(!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();
+  const vs=speechSynthesis.getVoices(), v=vs.find(v=>/^uz/i.test(v.lang))||vs.find(v=>/^tr/i.test(v.lang));
+  if(!v){note.textContent="Telefonda o'zbek yoki turk ovozi topilmadi, javob faqat yozuvda.";return}
+  const u=new SpeechSynthesisUtterance(text.replace(/[‘’ʻʼ`']/g,''));u.voice=v;u.lang=v.lang;u.pitch=1.3;
+  u.onstart=()=>stage.classList.add('talk');u.onend=u.onerror=()=>stage.classList.remove('talk');
+  speechSynthesis.speak(u);
+}
+if('speechSynthesis'in window)speechSynthesis.getVoices();
+
+async function ask(q){
+  q=q.trim();if(!q||busy)return;busy=true;$('q').value='';
+  if(/raqs|o.?yna(b|$)/i.test(q)&&q.length<30){setDance(true);bubble.textContent="Mana, raqsga tushyapman!";speak(bubble.textContent);busy=false;return}
+  bubble.textContent="O'ylayapman...";
+  if(!ready)await Promise.race([loading,new Promise(r=>setTimeout(r,3000))]);
+  if(!sample){bubble.textContent=offline(q);try{speak(bubble.textContent)}catch(e){}busy=false;return}
+  const msgs=[...history.slice(-8),{role:'user',content:q}];
+  const rules="Sen Nilu ismli quvnoq multfilm yordamchisisan. O'zbek tilida (lotin), sodda va do'stona, 1-3 gapda javob ber. Markdown va emoji ishlatma. Romantik munosabat o'ynama. Bilmasang ochiq ayt.";
+  msgs[0]={role:'user',content:rules+"\n\n"+msgs[0].content};
+  try{
+    stage.classList.add('talk');
+    const r=await sample(msgs,{cache:false,onText:({text})=>{bubble.textContent=text}});
+    bubble.textContent=r.text;history.push({role:'user',content:q},{role:'assistant',content:r.text});
+    stage.classList.remove('talk');speak(r.text);
+  }catch(e){
+    stage.classList.remove('talk');$('q').value=q;
+    bubble.textContent=e&&e.code==='rate_limited'?"Limit tugadi, birozdan keyin qayta urinib ko'ring.":e&&e.code==='not_granted'?"Javob berishim uchun ruxsat kerak. Sahifani qayta ochib, ruxsat bering.":"Javob kelmadi. Yana bir marta yuboring.";
+  }
+  busy=false;
+}
+function send(){
+  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
+  ask($('q').value);
+}
+$('send').onclick=send;
+$('q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send()}};
+
+// internetsiz oddiy javoblar (claude.ai tashqarisida)
+function offline(q){
+  const t=q.toLowerCase().replace(/[‘’ʻʼ`']/g,''), now=new Date(), pick=a=>a[Math.floor(Math.random()*a.length)];
+  const m=t.match(/(\d+(?:\.\d+)?)\s*([-+*x\/:])\s*(\d+(?:\.\d+)?)/);
+  if(m){const x=+m[1],y=+m[3],o=m[2];if((o==='/'||o===':')&&y===0)return "Nolga bo'lib bo'lmaydi.";
+    const r=o==='+'?x+y:o==='-'?x-y:o==='*'||o==='x'?x*y:x/y;return "Javob: "+(+r.toFixed(6))}
+  if(/salom|assalom/.test(t))return "Salom! Yaxshimisiz?";
+  if(/qalay|qandaysan|yaxshimisan|ishlar/.test(t))return "Yaxshiman, rahmat! O'zingiz qalaysiz?";
+  if(/isming|kimsan/.test(t))return "Mening ismim Nilu.";
+  if(/soat|vaqt/.test(t))return "Hozir soat "+now.getHours()+":"+String(now.getMinutes()).padStart(2,'0')+".";
+  if(/sana|bugun/.test(t))return "Bugun "+now.getDate()+'.'+(now.getMonth()+1)+'.'+now.getFullYear()+".";
+  if(/hazil|latifa|kuldir/.test(t))return pick(["Dasturchi nega ko'zoynak taqadi? Chunki kodni yaxshi ko'rmaydi.","Kompyuter nega shamollab qoldi? Oynalari ochiq qolgan ekan."]);
+  if(/rahmat/.test(t))return "Arzimaydi!";
+  if(/xayr/.test(t))return "Xayr, yana keling!";
+  return "Bu sinov variantida salomlashish, soat, sana, hazil, raqs va oddiy hisobni bilaman.";
+}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  const mic=$('mic');mic.hidden=false;
+  mic.onclick=()=>{
+    speechSynthesis?.cancel();
+    const r=new SR();r.lang='uz-UZ';
+    r.onresult=e=>ask(e.results[0][0].transcript);
+    r.onerror=e=>{note.textContent=/not-allowed|capture/.test(e.error)?"Mikrofon bu yerda ishlamadi. Klaviaturadagi mikrofondan foydalaning yoki yozing.":"Eshitolmadim, yana urinib ko'ring."};
+    r.onend=()=>mic.setAttribute('aria-pressed',false);
+    try{r.start();mic.setAttribute('aria-pressed',true);note.textContent=''}catch(e){}
+  };
+}
+</script>
+
+</body></html>

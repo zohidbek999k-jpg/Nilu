@@ -159,7 +159,7 @@ const PI=Math.PI;
 const ball=(t0,t1,p0,p1)=>mesh((u,v)=>{const t=(t0+(t1-t0)*v)*PI,p=(p0+(p1-p0)*u)*PI,x=Math.sin(t)*Math.sin(p),y=Math.cos(t),z=Math.sin(t)*Math.cos(p);return[x,y,z,x,y,z]},32,20);
 // yuqori radius a, pastki b; y 0 dan -1 gacha
 const tube=(a,b)=>mesh((u,v)=>{const p=u*2*PI,r=a+(b-a)*v,s=Math.sin(p),c=Math.cos(p),l=Math.hypot(1,a-b);return[r*s,-v,r*c,s/l,(b-a)/l,c/l]},28,1);
-const S=ball(0,1,0,2),CAP=ball(0,.34,0,2),BACK=ball(.3,.8,.6,1.4);
+const S=ball(0,1,0,2),CAP=ball(0,.355,0,2),BACK=ball(.26,.8,.34,1.66);
 const TOP=tube(.25,.43),LEG=tube(.155,.11),UP=tube(.115,.1),LOW=tube(.1,.11),NECK=tube(.11,.12),LOCK=mesh((u,v)=>{const p=u*2*PI,r=.13*Math.sin((v*.82+.18)*PI)+.002,x=Math.sin(p),z=Math.cos(p);return[r*x,-v,r*z,x,(v-.45)*-.6,z]},20,10),TAIL1=tube(.13,.2),TAIL2=tube(.2,.005);
 const I=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 function mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
@@ -202,7 +202,6 @@ function frame(ms){
   draw(S,chain(up,T(0,1.2,0),Sc(.3,.2,.25)),PANT);
   draw(TOP,chain(up,T(0,2.0,0),Sc(1,.82,.8)),HOOD);
   draw(S,chain(up,T(0,1.98,0),Sc(.29,.14,.22)),HOOD);
-  draw(S,chain(up,T(0,1.4,.31),Sc(.21,.11,.04)),HOOD2,{noline:true});
   for(const x of[-.07,.07])draw(S,chain(up,T(x,1.78,.25),RX(-.14),Sc(.014,.17,.014)),WHITE,{noline:true});
   // qo'llar
   for(const x of[-1,1]){const wave=Math.sin(b/2+(x>0?PI:0));
@@ -219,18 +218,22 @@ function frame(ms){
   P(CAP,0,.03,-.015,.575,.575,.555,HAIR);P(BACK,0,.03,-.03,.575,.575,.555,HAIR);
   const blink=(t%4)>3.85?.12:1;
   for(const x of[-1,1]){
-    P(S,x*.2,-.04,.425,.115,.14*blink,.06,WHITE,fl);
-    P(S,x*.192,-.05,.462,.085,.12*blink,.035,EYE,fl);
-    P(S,x*.19,-.06,.49,.045,.07*blink,.012,DARK,fl);
-    if(blink===1){P(S,x*.165,0,.503,.025,.03,.008,WHITE,fl);P(S,x*.215,-.1,.5,.012,.012,.006,WHITE,fl)}
-    P(S,x*.205,-.04+.14*blink,.47,.11,.016,.03,HAIR,fl,RZ(x*.1));
+    // ko'z bosh yuzasiga mos buriladi
+    const ey=chain(h,T(x*.19,-.04,.437),RY(x*.38));
+    const E=(px,py,pz,sx,sy,sz,c,r)=>draw(S,r?chain(ey,T(px,py,pz),r,Sc(sx,sy,sz)):chain(ey,T(px,py,pz),Sc(sx,sy,sz)),c,fl);
+    E(0,0,0,.108,.135*blink,.034,WHITE);
+    E(-x*.008,-.008,.022,.08,.112*blink,.018,EYE);
+    E(-x*.01,-.018,.035,.043,.065*blink,.008,DARK);
+    if(blink===1){E(-x*.035,.04,.043,.023,.028,.005,WHITE);E(x*.015,-.062,.042,.011,.011,.004,WHITE)}
+    E(0,.137*blink,.012,.122,.019,.03,DARK,RZ(-x*.12));
+    E(0,.205,.01,.095,.013,.022,HAIR,RZ(x*.08));
     P(S,x*.31,-.19,.388,.07,.035,.02,PINK,fl,RY(x*.6));
   }
   const talk=st.contains('talk')?Math.abs(Math.sin(t*14)):0;
   P(S,0,-.27,.415,.055,.016+talk*.045+d*.012,.02,LIP,fl);
   // peshona sochi va yon tutamlar
   [[-.36,.4,.34,-.45,.36],[-.21,.45,.41,-.3,.36],[-.05,.48,.44,.1,.33],[.11,.47,.43,.35,.34],[.27,.43,.39,.4,.36],[.4,.36,.31,.3,.35]].forEach(([x,y,z,a,l])=>P(LOCK,x,y,z,1,l,.6,HAIR,0,chain(RZ(a),RX(-.2))));
-  for(const x of[-1,1])P(LOCK,x*.48,.18,.14,.85,.75,.7,HAIR,0,RZ(x*.08));
+  for(const x of[-1,1])P(LOCK,x*.47,.16,.23,.8,.72,.65,HAIR,0,RZ(x*.07));
   // yon dum va lenta
   const sw=Math.sin(t*2)*.05+d*s2*.2;
   const tl=chain(h,T(.45,.28,-.15),RZ(.75+sw));
